@@ -10,5 +10,9 @@
     "inspect": "node scripts/inspect.mjs",
     "build": "node --check scripts/inspect.mjs",
     "test": "node --test"
+  },
+  "dependencies": {
+    "aedes": "0.51.3",
+    "mqtt": "5.10.4"
   }
 }

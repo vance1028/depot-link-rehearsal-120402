@@ -6,12 +6,12 @@
 
 ## 本机运行
 
-使用 Node.js 22.14.0，依赖均来自 Node.js 自带模块。
+使用 Node.js 22.14.0。首次安装所需 npm 依赖以锁文件为准。
 
-- `npm ci --offline --ignore-scripts` 核对安装清单。
+- `npm ci --ignore-scripts --no-audit --no-fund` 安装本地 MQTT 运行依赖。
 - `npm run inspect` 查看合成资料的分类和记录数量。也可给命令传入其他符合格式的 JSON 文件路径。
 - `npm run build` 检查资料查看入口的 JavaScript 语法。
-- `npm test` 校核设备资料与样本的关键关联。
+- `npm test` 校核设备资料与样本的关键关联，并验证本机 MQTT 代理和客户端能通信。
 
 ## 容器运行
 

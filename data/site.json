@@ -3,18 +3,22 @@
     {
       "id": "gateway",
       "role": "gateway",
-      "clock": "real"
+      "clock": "real",
+      "transport": "tcp"
     },
     {
       "id": "sleeper",
       "role": "sensor",
       "clock": "virtual",
-      "sleepMs": 500
+      "sleepMs": 500,
+      "transport": "mqtt",
+      "clientId": "depot-sleeper"
     },
     {
       "id": "active",
       "role": "sensor",
-      "clock": "virtual"
+      "clock": "virtual",
+      "transport": "tcp"
     }
   ],
   "links": [
@@ -119,5 +123,11 @@
       "expect": "actual-applied-reply",
       "scope": "active"
     }
+  ],
+  "observationKinds": [
+    "tcp-write",
+    "broker-puback",
+    "transport-redelivery",
+    "device-applied"
   ]
 }
