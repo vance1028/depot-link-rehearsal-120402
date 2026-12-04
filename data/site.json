@@ -1,0 +1,123 @@
+{
+  "nodes": [
+    {
+      "id": "gateway",
+      "role": "gateway",
+      "clock": "real"
+    },
+    {
+      "id": "sleeper",
+      "role": "sensor",
+      "clock": "virtual",
+      "sleepMs": 500
+    },
+    {
+      "id": "active",
+      "role": "sensor",
+      "clock": "virtual"
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "from": "sleeper",
+      "to": "gateway",
+      "delayMs": [
+        6,
+        17
+      ],
+      "bytesPerSecond": 144,
+      "longQueueReplays": false
+    },
+    {
+      "id": "L2",
+      "from": "gateway",
+      "to": "sleeper",
+      "delayMs": [
+        2,
+        23
+      ],
+      "bytesPerSecond": 160,
+      "longQueueReplays": false
+    },
+    {
+      "id": "L3",
+      "from": "active",
+      "to": "gateway",
+      "delayMs": [
+        0,
+        2
+      ],
+      "bytesPerSecond": 700,
+      "longQueueReplays": true
+    },
+    {
+      "id": "L4",
+      "from": "gateway",
+      "to": "active",
+      "delayMs": [
+        0,
+        1
+      ],
+      "bytesPerSecond": 700,
+      "longQueueReplays": true
+    }
+  ],
+  "script": [
+    {
+      "id": "a",
+      "op": "send",
+      "node": "sleeper",
+      "req": "S8",
+      "data": {
+        "sampling": "tight"
+      }
+    },
+    {
+      "id": "b",
+      "op": "link-down",
+      "link": "L1",
+      "after": {
+        "req": "S8",
+        "phase": "queued"
+      }
+    },
+    {
+      "id": "c",
+      "op": "restart",
+      "node": "gateway",
+      "after": {
+        "step": "b"
+      }
+    },
+    {
+      "id": "d",
+      "op": "send",
+      "node": "active",
+      "req": "A7",
+      "data": {
+        "sampling": "slow"
+      }
+    },
+    {
+      "id": "e",
+      "op": "link-up",
+      "link": "L1",
+      "after": {
+        "step": "c"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "run": "a",
+      "expect": "same-request-visible-after-reconnect",
+      "scope": "sleeper"
+    },
+    {
+      "run": "d",
+      "expect": "actual-applied-reply",
+      "scope": "active"
+    }
+  ]
+}
